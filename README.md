@@ -5,7 +5,7 @@ The one-page company website for digitalsafari.app: who we are, what we do, one 
 ## What the site must do
 
 - One page; no product pages. No project is named on the site.
-- One form with two choices, "Get early access" and "Just a question". Submissions go to the company's email through Netlify Forms.
+- One form with two choices, "Get early access" and "Just a question". Submissions are stored in Netlify Forms and read in the Netlify dashboard.
 - No phone number and no street address anywhere.
 - Footer links: Instagram, Bluesky, GitHub.
 - Hosting: Netlify's free plan, first on a netlify.app address, then on digitalsafari.app.
@@ -45,5 +45,5 @@ The Syne font came from `github.com/google/fonts`, `ofl/syne/Syne[wght].ttf`, se
 
 1. Add new project, import from GitHub, pick this repository. No build command; publish directory `.`.
 2. Project configuration, Forms: Enable form detection, then redeploy.
-3. Forms, Submission notifications: Add notification, Email notification, the company email, form "contact".
+3. Read submissions in the Netlify dashboard: Forms > contact. (In December 2026 Netlify showed email notifications as a Pro-plan feature, so they are not set up.)
 4. Domain management: add digitalsafari.app, then follow Netlify's DNS steps at the domain registrar.
