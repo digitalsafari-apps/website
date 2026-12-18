@@ -1,0 +1,36 @@
+# Plain static site: no build step. Netlify serves this folder as it is.
+[build]
+  publish = "."
+  command = ""
+
+# Security headers for every file. The Content-Security-Policy is set in
+# each HTML page's <meta> tag instead of here, so that it does not apply to
+# the logo SVGs, whose own <style> runs the Footsteps animation and the
+# favicon's dark-mode switch.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000"
+
+# Keep the repository's own files off the public site.
+[[redirects]]
+  from = "/tests/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true

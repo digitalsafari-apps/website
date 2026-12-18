@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Safari, LLC: software you install and run</title>
+  <meta name="description" content="Digital Safari, LLC is an independent software company. We make plug-and-play software: programs you install and run yourself, with no setup project.">
+  <link rel="canonical" href="https://digitalsafari.app/">
+  <meta name="theme-color" content="#0b1220">
+
+  <link rel="icon" href="/img/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/app-icon-dark-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Digital Safari">
+  <meta property="og:title" content="Digital Safari, LLC">
+  <meta property="og:description" content="Plug-and-play software you install and run.">
+  <meta property="og:url" content="https://digitalsafari.app/">
+  <meta property="og:image" content="https://digitalsafari.app/share-image-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Digital Safari logo on a night sky">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="/fonts/syne-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="top-logo" href="/" aria-label="Digital Safari, home">
+        <img src="/img/logo-dark-small.svg" alt="Digital Safari" width="171" height="25">
+      </a>
+      <nav aria-label="Main">
+        <a href="#about">Who we are</a>
+        <a href="#what">What we do</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <picture class="hero-logo">
+          <source srcset="/img/logo-dark-small.svg" media="(prefers-reduced-motion: reduce)">
+          <img src="/img/footsteps-dark-small.svg" alt="Digital Safari" width="342" height="76">
+        </picture>
+        <h1 id="hero-title">Plug-and-play software you install and run.</h1>
+        <p class="lead">No setup project and no long sign-up: you install it and start using it.</p>
+        <p><a class="button" href="#contact">Get early access</a></p>
+      </div>
+    </section>
+
+    <section id="about" class="band" aria-labelledby="about-title">
+      <div class="wrap narrow">
+        <h2 id="about-title">Who we are</h2>
+        <p>Digital Safari, LLC is an independent computing and software company.</p>
+        <p>We build a small number of things carefully, and a person reads every message sent through this site.</p>
+      </div>
+    </section>
+
+    <section id="what" class="band band-alt" aria-labelledby="what-title">
+      <div class="wrap">
+        <h2 id="what-title">What we do</h2>
+        <p class="section-lead">We make computing and software solutions that work straight after you install them.</p>
+        <ul class="cards">
+          <li>
+            <h3>Install it</h3>
+            <p>Software you download and install yourself, on your own devices. No integration project before it does anything useful.</p>
+          </li>
+          <li>
+            <h3>Run it</h3>
+            <p>Sensible defaults, so it works out of the box. Settings are there when you want them, not a hurdle before you start.</p>
+          </li>
+          <li>
+            <h3>Keep it</h3>
+            <p>Plain instructions in plain English, and a person to ask when something isn't clear.</p>
+          </li>
+        </ul>
+        <p class="note">Our first products are in the works. Ask for early access below and we'll tell you when they're ready.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="band" aria-labelledby="contact-title">
+      <div class="wrap narrow">
+        <h2 id="contact-title">Get in touch</h2>
+        <p>We work by email, so this form is the way to reach us. We'll reply to the email address you give.</p>
+
+        <form class="form" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-website">
+          <input type="hidden" name="subject" data-remove-prefix value="Website: new message (%{submissionId})">
+
+          <p class="honeypot" aria-hidden="true">
+            <label>Leave this empty: <input name="company-website" tabindex="-1" autocomplete="off"></label>
+          </p>
+
+          <fieldset>
+            <legend>What would you like?</legend>
+            <label class="choice"><input type="radio" name="request" value="Get early access" checked> Get early access</label>
+            <label class="choice"><input type="radio" name="request" value="Just a question"> Just a question</label>
+          </fieldset>
+
+          <p>
+            <label for="f-name">Your name <span class="optional">(optional)</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120">
+          </p>
+          <p>
+            <label for="f-email">Your email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254">
+          </p>
+          <p>
+            <label for="f-message">Message <span class="optional">(optional for early access)</span></label>
+            <textarea id="f-message" name="message" rows="5" maxlength="4000"></textarea>
+          </p>
+          <p class="small">We use what you send only to reply to you, or to tell you when early access opens. See <a href="#privacy">Privacy</a>.</p>
+          <p><button class="button" type="submit">Send</button></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="privacy" class="band band-alt" aria-labelledby="privacy-title">
+      <div class="wrap narrow">
+        <h2 id="privacy-title">Privacy</h2>
+        <ul class="plain">
+          <li>This site sets no cookies and runs no tracking or analytics.</li>
+          <li>If you send the form, we receive what you typed: your choice, your email, and your name and message if you gave them.</li>
+          <li>The form is handled by our web host, Netlify, which stores the submission, checks it for spam with Akismet, and emails it to us. Like any web host, Netlify may keep basic technical logs, such as IP addresses, to run and protect the site.</li>
+          <li>We use your details only to reply to you or to tell you about early access. We don't sell them or share them with anyone else.</li>
+          <li>To have your details deleted, send the form with "Just a question" and say so.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <img src="/img/logo-dark-small.svg" alt="" width="137" height="20">
+      <nav aria-label="Elsewhere">
+        <a href="https://www.instagram.com/digisafariapp">Instagram</a>
+        <a href="https://bsky.app/profile/digisafariapp.bsky.social">Bluesky</a>
+        <a href="https://github.com/digitalsafari-apps">GitHub</a>
+      </nav>
+      <p class="small">© 2026 Digital Safari, LLC · <a href="#privacy">Privacy</a></p>
+    </div>
+  </footer>
+</body>
+</html>

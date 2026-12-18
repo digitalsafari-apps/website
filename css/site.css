@@ -1,0 +1,173 @@
+/* Digital Safari website. Brand colours:
+   ink #111111, orange #FF6A1F, brand-navy #0B1220, white.
+   network-blue and the sky colours belong to the background image only.
+   Orange is never used for text on white (2.9:1); on navy it measures 6.5:1. */
+
+@font-face {
+  font-family: "Syne";
+  src: url("/fonts/syne-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #111111;
+  --white: #ffffff;
+  --navy: #0b1220;
+  --orange: #ff6a1f;
+  --muted-on-white: #4a4f57;   /* 8.2:1 on white, 7.6:1 on surface-alt */
+  --muted-on-navy: #c4cad4;    /* 11.4:1 on navy */
+  --surface-alt: #f4f5f7;
+  --orange-hover: #ff8547;     /* button hover; ink on it 7.8:1 */
+  --control-border: #767b84;   /* 4.3:1 on white, 3.9:1 on surface-alt; a control border needs 3:1 */
+  --line: #d5d8de;
+  --display: "Syne", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wrap: 68rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--white);
+}
+
+img { max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+}
+h1 { font-size: clamp(2rem, 4.5vw, 3.25rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+h3 { font-size: 1.2rem; }
+
+a { color: inherit; text-underline-offset: 0.18em; }
+/* Focus rings: ink on the light sections (18.9:1); orange only on navy (6.5:1),
+   because orange on white is 2.9:1, under the 3:1 a focus ring needs. */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.top :focus-visible, .hero :focus-visible, .foot :focus-visible, .skip:focus-visible { outline-color: var(--orange); }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+.narrow { max-width: 44rem; }
+
+.skip {
+  position: absolute; left: -999px; top: 0;
+  background: var(--white); color: var(--ink); padding: 0.5rem 1rem; z-index: 10;
+}
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* Header */
+.top { background: var(--navy); color: var(--white); }
+.top-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; min-height: 4rem; flex-wrap: wrap;
+}
+.top-logo { display: inline-flex; padding: 0.5rem 0; }
+.top-logo img { width: 171px; height: auto; display: block; }
+.top nav { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+.top nav a { text-decoration: none; color: var(--muted-on-navy); }
+.top nav a:hover { color: var(--white); text-decoration: underline; }
+.top nav .nav-cta { color: var(--white); font-weight: 600; }
+
+/* Hero: the night sky, logo in its calm middle (brand guide, Background) */
+.hero {
+  color: var(--white);
+  background-color: var(--navy);
+  background-image: url("/img/background-16x9-1920x1080.jpg");
+  background-size: cover;
+  /* Anchor to the top so the North Star and its pointer line, near the top
+     of the picture, stay in view when a wide screen crops the height. */
+  background-position: center top;
+  text-align: center;
+}
+@media (min-width: 1921px), (min-resolution: 2dppx) and (min-width: 961px) {
+  .hero { background-image: url("/img/background-16x9-3840x2160.jpg"); }
+}
+.hero-inner { padding: clamp(4rem, 12vw, 9rem) 1.25rem; }
+.hero-logo img { width: min(420px, 80vw); height: auto; display: block; margin: 0 auto 2rem; }
+.hero h1 { max-width: 18em; margin-left: auto; margin-right: auto; }
+.lead { font-size: 1.2rem; color: var(--muted-on-navy); max-width: 34em; margin: 0 auto 2rem; }
+
+.button {
+  display: inline-block;
+  font: 600 1.05rem/1 var(--body);
+  background: var(--orange);
+  color: var(--ink);           /* 6.6:1 on the orange */
+  border: 0;
+  border-radius: 6px;
+  padding: 0.9rem 1.6rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: var(--orange-hover); }
+
+/* Sections */
+.band { padding: clamp(3rem, 8vw, 5.5rem) 0; }
+.band-alt { background: var(--surface-alt); }
+.section-lead { font-size: 1.2rem; max-width: 36em; }
+.note { color: var(--muted-on-white); margin-top: 2rem; }
+
+.cards {
+  list-style: none; padding: 0; margin: 2rem 0 0;
+  display: grid; gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+.cards li {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+.cards p { margin: 0; color: var(--muted-on-white); }
+
+.plain { padding-left: 1.2rem; }
+.plain li { margin-bottom: 0.6rem; }
+
+/* Form */
+.form { margin-top: 2rem; }
+.form fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; }
+.form legend { font-weight: 600; margin-bottom: 0.5rem; }
+.form .choice { display: flex; gap: 0.6rem; align-items: center; margin: 0.35rem 0; font-weight: 400; }
+.form .choice input { width: 1.2rem; height: 1.2rem; accent-color: var(--ink); }
+.form label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+.form input[type="text"], .form input[type="email"], .form textarea {
+  width: 100%;
+  font: inherit;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+}
+.optional { font-weight: 400; color: var(--muted-on-white); }
+.small { font-size: 0.9rem; color: var(--muted-on-white); }
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Footer */
+.foot { background: var(--navy); color: var(--white); padding: 2.5rem 0; }
+.foot-row { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; align-items: center; justify-content: space-between; }
+.foot-row img { width: 137px; height: auto; display: block; }
+.foot nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.foot a { color: var(--white); }
+.foot .small { color: var(--muted-on-navy); margin: 0; }
+
+/* Thanks and 404 pages */
+.simple { min-height: 70vh; display: flex; align-items: center; }
+.simple .wrap { padding-top: 4rem; padding-bottom: 4rem; }

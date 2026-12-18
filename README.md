@@ -1,0 +1,49 @@
+# Digital Safari, LLC website
+
+The one-page company website for digitalsafari.app: who we are, what we do, one contact form, and a privacy note. Plain HTML and CSS, no build step and no scripts.
+
+## What the site must do
+
+- One page; no product pages. No project is named on the site.
+- One form with two choices, "Get early access" and "Just a question". Submissions go to the company's email through Netlify Forms.
+- No phone number and no street address anywhere.
+- Footer links: Instagram, Bluesky, GitHub.
+- Hosting: Netlify's free plan, first on a netlify.app address, then on digitalsafari.app.
+
+`tests/check.mjs` checks the site against these rules.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `index.html` | The page |
+| `thanks/index.html` | Where the form sends people after they press Send |
+| `404.html` | Shown for any address that doesn't exist |
+| `css/site.css` | All styles. Colours come from the brand kit |
+| `fonts/syne-bold.woff2` | Syne Bold, for headings only, cut down to Latin characters. Licence: `fonts/OFL.txt` (SIL Open Font License 1.1) |
+| `img/` | Logo, favicon, app icons and the night-sky background, copied unchanged from the brand kit (see below) |
+| `share-image-1200x630.png` | The picture a link to the site shows when it is shared |
+| `site.webmanifest`, `robots.txt` | For browsers and search engines |
+| `netlify.toml` | Netlify settings: no build, security headers, and keeps `tests/`, this README and `netlify.toml` off the public site |
+| `tests/check.mjs` | The checks; run `node tests/check.mjs` (Node 18 or later, no installs). Extra phrases that must never appear can be listed, one per line (lines starting with `#` are skipped), in a file kept outside the repository: `node tests/check.mjs --private-terms <file>`. Without that file those phrases are not checked. |
+
+The Content-Security-Policy is set in each page's `<meta>` tag, not in `netlify.toml`, so that it doesn't stop the logo SVGs' own styles (the Footsteps animation and the favicon's dark-mode switch).
+
+## Where the brand files come from
+
+Copied unchanged from the Digital Safari brand kit (17 Dec 2026):
+
+- Final logo set: `footsteps-dark-small.svg`, `logo-dark-small.svg`, `favicon.svg`, `favicon.ico`, `app-icon-dark-180.png`, `-192.png`, `-512.png`
+- Night-sky background: `background-16x9-1920x1080.jpg`, `background-16x9-3840x2160.jpg`
+- Brand kit: `share-image-1200x630.png`
+
+Don't edit these here. If the brand changes, copy the new files across from the brand kit.
+
+The Syne font came from `github.com/google/fonts`, `ofl/syne/Syne[wght].ttf`, set to weight 700 and cut to Latin characters with fontTools (`instancer`, then `pyftsubset --flavor=woff2`).
+
+## Netlify setup (done in the Netlify dashboard)
+
+1. Add new project, import from GitHub, pick this repository. No build command; publish directory `.`.
+2. Project configuration, Forms: Enable form detection, then redeploy.
+3. Forms, Submission notifications: Add notification, Email notification, the company email, form "contact".
+4. Domain management: add digitalsafari.app, then follow Netlify's DNS steps at the domain registrar.
