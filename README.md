@@ -5,7 +5,7 @@ The one-page company website for digitalsafari.app: who we are, what we do, one 
 ## What the site must do
 
 - One page; no product pages. No project is named on the site.
-- One early-access sign-up form (email required; optional name and note, where people also ask for deletion). Submissions are stored in Netlify Forms and read in the Netlify dashboard.
+- One early-access sign-up form (email required; an optional note, where people also ask for deletion). Submissions are stored in Netlify Forms and read in the Netlify dashboard.
 - No phone number and no street address anywhere.
 - Footer links: Instagram, Bluesky, GitHub.
 - Hosting: Netlify's free plan, first on a netlify.app address, then on digitalsafari.app.

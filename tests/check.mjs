@@ -90,6 +90,7 @@ const formBody = (index.match(/<form\b[\s\S]*?<\/form>/) || [""])[0];
 check("the honeypot field is inside the form, in a hidden box",
   !!honeypot && new RegExp(`<p class="honeypot"[^>]*>\\s*<label>[^<]*<input name="${honeypot}"`).test(formBody));
 check("the form is early access only (no choices)", !/type="radio"/.test(formBody) && /<h2 id="contact-title">Get early access<\/h2>/.test(index));
+check("the form asks for no name", !/name="name"/.test(formBody));
 check("the deletion route is stated", /delete my details/.test(index) && /name="message"/.test(formBody));
 const emailInput = (index.match(/<input\b[^>]*\bname="email"[^>]*>/) || [""])[0];
 check("email is required", /\srequired(\s|>|=)/.test(emailInput) && /\btype="email"/.test(emailInput), emailInput);
