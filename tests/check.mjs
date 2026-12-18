@@ -61,6 +61,7 @@ const forbidden = [
   [/tel:/i, "phone link"],
   [/\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/, "text shaped like a phone number"],
   [/\b(street|avenue|suite|p\.?\s?o\.? box)\b/i, "street address word"],
+  [/\b(allerg\w*|food(?:\s|&nbsp;|-)*safety|tax(es|ed|ation|able|ing)?)\b/i, "food-safety, allergy or tax wording"],
 ];
 for (const term of privateTerms) {
   const words = term.split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
