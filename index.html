@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Digital Safari, LLC: software you install and run</title>
-  <meta name="description" content="Digital Safari, LLC is an independent software company. We make plug-and-play software: programs you install and run yourself, with no setup project.">
+  <title>Digital Safari: plug-and-play software you install and run</title>
+  <meta name="description" content="Digital Safari, LLC is an independent software company making programs that work straight after you install them, with no setup project. Sign up for early access.">
   <link rel="canonical" href="https://digitalsafari.app/">
   <meta name="theme-color" content="#0b1220">
 
@@ -16,14 +16,30 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Digital Safari">
-  <meta property="og:title" content="Digital Safari, LLC">
-  <meta property="og:description" content="Plug-and-play software you install and run.">
+  <meta property="og:title" content="Software that works straight after you install it">
+  <meta property="og:description" content="Digital Safari, LLC makes plug-and-play software. Our first products are in the works: get early access.">
   <meta property="og:url" content="https://digitalsafari.app/">
   <meta property="og:image" content="https://digitalsafari.app/share-image-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Digital Safari logo on a night sky">
   <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Digital Safari, LLC",
+    "alternateName": "Digital Safari",
+    "url": "https://digitalsafari.app/",
+    "logo": "https://digitalsafari.app/img/app-icon-dark-512.png",
+    "sameAs": [
+      "https://www.instagram.com/digisafariapp",
+      "https://bsky.app/profile/digisafariapp.bsky.social",
+      "https://github.com/digitalsafari-apps"
+    ]
+  }
+  </script>
 
   <link rel="preload" href="/fonts/syne-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
@@ -39,7 +55,7 @@
       <nav aria-label="Main">
         <a href="#about">Who we are</a>
         <a href="#what">What we do</a>
-        <a class="nav-cta" href="#contact">Contact</a>
+        <a class="nav-cta" href="#contact">Early access</a>
       </nav>
     </div>
   </header>
@@ -57,11 +73,10 @@
       </div>
     </section>
 
-    <section id="about" class="band" aria-labelledby="about-title">
+    <section id="about" class="band band-tight" aria-labelledby="about-title">
       <div class="wrap narrow">
         <h2 id="about-title">Who we are</h2>
-        <p>Digital Safari, LLC is an independent computing and software company.</p>
-        <p>We build a small number of things carefully.</p>
+        <p>Digital Safari, LLC is an independent computing and software company. We build a small number of things carefully.</p>
       </div>
     </section>
 
@@ -89,21 +104,15 @@
 
     <section id="contact" class="band" aria-labelledby="contact-title">
       <div class="wrap narrow">
-        <h2 id="contact-title">Get in touch</h2>
-        <p>This form is the way to reach us. We read every message, but we can't promise a reply to each one.</p>
+        <h2 id="contact-title">Get early access</h2>
+        <p>Leave your email and we'll let you know when our first products are ready.</p>
 
         <form class="form" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-website">
-          <input type="hidden" name="subject" data-remove-prefix value="Website: new message (%{submissionId})">
+          <input type="hidden" name="subject" data-remove-prefix value="Website: early access sign-up (%{submissionId})">
 
           <p class="honeypot" aria-hidden="true">
             <label>Leave this empty: <input name="company-website" tabindex="-1" autocomplete="off"></label>
           </p>
-
-          <fieldset>
-            <legend>What would you like?</legend>
-            <label class="choice"><input type="radio" name="request" value="Get early access" checked> Get early access</label>
-            <label class="choice"><input type="radio" name="request" value="Just a question"> Just a question</label>
-          </fieldset>
 
           <p>
             <label for="f-name">Your name <span class="optional">(optional)</span></label>
@@ -114,11 +123,11 @@
             <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254">
           </p>
           <p>
-            <label for="f-message">Message <span class="optional">(optional for early access)</span></label>
+            <label for="f-message">Note <span class="optional">(optional; to be removed from our list, write "delete my details")</span></label>
             <textarea id="f-message" name="message" rows="5" maxlength="4000"></textarea>
           </p>
-          <p class="small">We use what you send only to reply to you, or to tell you when early access opens. See <a href="#privacy">Privacy</a>.</p>
-          <p><button class="button" type="submit">Send</button></p>
+          <p class="small">We use your email only to tell you when early access opens. See <a href="#privacy">Privacy</a>.</p>
+          <p><button class="button" type="submit">Notify me</button></p>
         </form>
       </div>
     </section>
@@ -128,10 +137,10 @@
         <h2 id="privacy-title">Privacy</h2>
         <ul class="plain">
           <li>This site sets no cookies and runs no tracking or analytics.</li>
-          <li>If you send the form, we receive what you typed: your choice, your email, and your name and message if you gave them.</li>
+          <li>If you send the form, we receive your email, and your name and note if you gave them.</li>
           <li>The form is handled by our web host, Netlify, which stores the submission and checks it for spam with Akismet. We read submissions in our Netlify account. Like any web host, Netlify may keep basic technical logs, such as IP addresses, to run and protect the site.</li>
-          <li>We use your details only to reply to you or to tell you about early access. We don't sell them or share them with anyone else.</li>
-          <li>To have your details deleted, send the form with "Just a question" and say so.</li>
+          <li>We use your details only to tell you about early access. We don't sell them or share them with anyone else.</li>
+          <li>To have your details deleted, send the form again with the same email and write "delete my details" in the note.</li>
         </ul>
       </div>
     </section>

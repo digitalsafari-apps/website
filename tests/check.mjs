@@ -88,8 +88,8 @@ const honeypot = (form.match(/netlify-honeypot="([^"]+)"/) || [])[1];
 const formBody = (index.match(/<form\b[\s\S]*?<\/form>/) || [""])[0];
 check("the honeypot field is inside the form, in a hidden box",
   !!honeypot && new RegExp(`<p class="honeypot"[^>]*>\\s*<label>[^<]*<input name="${honeypot}"`).test(formBody));
-check('choice "Get early access"', /type="radio" name="request" value="Get early access"/.test(index));
-check('choice "Just a question"', /type="radio" name="request" value="Just a question"/.test(index));
+check("the form is early access only (no choices)", !/type="radio"/.test(formBody) && /<h2 id="contact-title">Get early access<\/h2>/.test(index));
+check("the deletion route is stated", /delete my details/.test(index) && /name="message"/.test(formBody));
 const emailInput = (index.match(/<input\b[^>]*\bname="email"[^>]*>/) || [""])[0];
 check("email is required", /\srequired(\s|>|=)/.test(emailInput) && /\btype="email"/.test(emailInput), emailInput);
 check("no file upload field", !/type="file"/.test(index));
@@ -112,7 +112,14 @@ for (const [p, text] of Object.entries(html)) {
     .map((m) => m[1])
     .filter((u) => !/^https:\/\/digitalsafari\.app\/$/.test(u)); // the canonical link
   check(`${p} loads nothing from another host`, loads.length === 0, loads.join(", "));
-  check(`${p} has no scripts`, !/<script\b/i.test(text));
+  // Only JSON-LD data blocks are allowed: browsers never run them.
+  const scripts = text.match(/<script\b[^>]*>/gi) || [];
+  check(`${p} has no scripts (JSON-LD data blocks only)`,
+    scripts.every((t) => /\stype="application\/ld\+json"/.test(t) && !/\ssrc\s*=/i.test(t)), scripts.join(" "));
+  for (const m of text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
+    let ok = true; try { JSON.parse(m[1]); } catch { ok = false; }
+    check(`${p} JSON-LD block parses`, ok);
+  }
   const csp = (text.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1] || "";
   check(`${p} sets a Content-Security-Policy that allows only the site's own files and no scripts`,
     /default-src 'self'/.test(csp) && /script-src 'none'/.test(csp) && /form-action 'self'/.test(csp) && !/https?:|\*|unsafe/.test(csp), csp);

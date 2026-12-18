@@ -1,11 +1,11 @@
 # Digital Safari, LLC website
 
-The one-page company website for digitalsafari.app: who we are, what we do, one contact form, and a privacy note. Plain HTML and CSS, no build step and no scripts.
+The one-page company website for digitalsafari.app: who we are, what we do, one early-access sign-up form, and a privacy note. Plain HTML and CSS, no build step and no scripts (the only `<script>` is a JSON-LD data block, which browsers never run).
 
 ## What the site must do
 
 - One page; no product pages. No project is named on the site.
-- One form with two choices, "Get early access" and "Just a question". Submissions are stored in Netlify Forms and read in the Netlify dashboard.
+- One early-access sign-up form (email required; optional name and note, where people also ask for deletion). Submissions are stored in Netlify Forms and read in the Netlify dashboard.
 - No phone number and no street address anywhere.
 - Footer links: Instagram, Bluesky, GitHub.
 - Hosting: Netlify's free plan, first on a netlify.app address, then on digitalsafari.app.
@@ -17,7 +17,7 @@ The one-page company website for digitalsafari.app: who we are, what we do, one 
 | Path | What it is |
 |---|---|
 | `index.html` | The page |
-| `thanks/index.html` | Where the form sends people after they press Send |
+| `thanks/index.html` | Where the form sends people after they press Notify me |
 | `404.html` | Shown for any address that doesn't exist |
 | `css/site.css` | All styles. Colours come from the brand kit |
 | `fonts/syne-bold.woff2` | Syne Bold, for headings only, cut down to Latin characters. Licence: `fonts/OFL.txt` (SIL Open Font License 1.1) |

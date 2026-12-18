@@ -101,7 +101,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .hero { background-image: url("/img/background-16x9-3840x2160.jpg"); }
 }
 .hero-inner { padding: clamp(4rem, 12vw, 9rem) 1.25rem; }
-.hero-logo img { width: min(420px, 80vw); height: auto; display: block; margin: 0 auto 2rem; }
+.hero-logo img { width: min(300px, 70vw); height: auto; display: block; margin: 0 auto 2rem; }
 .hero h1 { max-width: 18em; margin-left: auto; margin-right: auto; }
 .lead { font-size: 1.2rem; color: var(--muted-on-navy); max-width: 34em; margin: 0 auto 2rem; }
 
@@ -121,6 +121,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* Sections */
 .band { padding: clamp(3rem, 8vw, 5.5rem) 0; }
 .band-alt { background: var(--surface-alt); }
+.band-tight { padding: clamp(2rem, 5vw, 3.25rem) 0; }
 .section-lead { font-size: 1.2rem; max-width: 36em; }
 .note { color: var(--muted-on-white); margin-top: 2rem; }
 
@@ -142,10 +143,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* Form */
 .form { margin-top: 2rem; }
-.form fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; }
-.form legend { font-weight: 600; margin-bottom: 0.5rem; }
-.form .choice { display: flex; gap: 0.6rem; align-items: center; margin: 0.35rem 0; font-weight: 400; }
-.form .choice input { width: 1.2rem; height: 1.2rem; accent-color: var(--ink); }
 .form label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
 .form input[type="text"], .form input[type="email"], .form textarea {
   width: 100%;
