@@ -105,7 +105,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
    the North Star sit above it. Recheck 46vw if the hero padding or logo size changes. */
 @media (max-width: 600px) {
   .hero { background-image: url("/img/background-phone-9x16-1620x2880.jpg"); }
-  .hero-inner { padding-top: 46vw; }
+  .hero-inner { padding-top: min(46vw, 40vh); } /* 40vh cap: phones held sideways */
 }
 .hero-logo img { width: min(300px, 70vw); height: auto; display: block; margin: 0 auto 2rem; }
 .hero h1 { max-width: 18em; margin-left: auto; margin-right: auto; }
