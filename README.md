@@ -34,7 +34,7 @@ The Content-Security-Policy is set in each page's `<meta>` tag, not in `netlify.
 Copied unchanged from the Digital Safari brand kit (17 Dec 2026):
 
 - Final logo set: `footsteps-dark-small.svg`, `logo-dark-small.svg`, `favicon.svg`, `favicon.ico`, `app-icon-dark-180.png`, `-192.png`, `-512.png`
-- Night-sky background: `background-16x9-1920x1080.jpg`, `background-16x9-3840x2160.jpg`
+- Night-sky background: `background-16x9-1920x1080.jpg`, `background-16x9-3840x2160.jpg`, and `background-phone-9x16-1620x2880.jpg` for screens up to 600 px wide (added 19 Dec 2026)
 - Brand kit: `share-image-1200x630.png`
 
 Don't edit these here. If the brand changes, copy the new files across from the brand kit.
