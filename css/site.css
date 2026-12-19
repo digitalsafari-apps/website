@@ -101,16 +101,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .hero { background-image: url("/img/background-16x9-3840x2160.jpg"); }
 }
 .hero-inner { padding: clamp(4rem, 12vw, 9rem) 1.25rem; }
-/* Phones: the 9:16 night sky, with the hero content moved down so the Big Dipper
-   and the North Star sit above it. Recheck 46vw if the hero padding changes. */
+/* Phones: the 9:16 night sky, with the logo moved down so the Big Dipper and
+   the North Star sit above it. Recheck 46vw if the hero padding or logo size changes. */
 @media (max-width: 600px) {
   .hero { background-image: url("/img/background-phone-9x16-1620x2880.jpg"); }
   .hero-inner { padding-top: min(46vw, 40vh); } /* 40vh cap: phones held sideways */
-  /* Phones: the top bar already shows the logo, so the big one would nearly
-     match the headline's width. The headline leads instead. */
-  .hero-logo { display: none; }
 }
-.hero-logo img { width: min(440px, 80vw); height: auto; display: block; margin: 0 auto 2rem; }
+.hero-logo img { width: min(300px, 70vw); height: auto; display: block; margin: 0 auto 2rem; }
 .hero h1 { max-width: 18em; margin-left: auto; margin-right: auto; }
 .lead { font-size: 1.2rem; color: var(--muted-on-navy); max-width: 34em; margin: 0 auto 2rem; }
 
