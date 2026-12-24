@@ -1,12 +1,13 @@
 # Digital Safari, LLC website
 
-The one-page company website for digitalsafari.app: who we are, what we do, one early-access sign-up form, and a privacy note. Plain HTML and CSS, no build step and no scripts (the only `<script>` is a JSON-LD data block, which browsers never run).
+The one-page company website for digitalsafari.app: who we are, what we do, one early-access sign-up form, and a privacy note, plus a free price check at `/price-check/`. Plain HTML and CSS, no build step. The price check runs one small script of our own; every other page has none (the only other `<script>` is a JSON-LD data block, which browsers never run).
 
 ## What the site must do
 
-- One page; no product pages. No project is named on the site.
+- One main page; no product pages. No project is named on the site.
 - One early-access sign-up form (email required; an optional note, where people also ask for deletion). Submissions are stored in Netlify Forms and read in the Netlify dashboard.
 - Five optional questions on the thank-you page, after sign-up. None is required, no product is named, and the page says nothing is on sale.
+- A free price check, "Does your price cover your costs?". The numbers people type are never sent or stored. It says it is arithmetic, not financial advice, and that a tool for all products would cost money. Its optional form sends only an email and one answer.
 - No phone number and no street address anywhere.
 - Footer links: Instagram, Bluesky, GitHub.
 - Hosting: Netlify's free plan, first on a netlify.app address, then on digitalsafari.app.
@@ -20,8 +21,9 @@ The one-page company website for digitalsafari.app: who we are, what we do, one 
 | `index.html` | The page |
 | `thanks/index.html` | Where the form sends people after they press Notify me; holds the five optional questions (Netlify form `first-build`) |
 | `thanks/done/index.html` | Shown after the questions are sent |
+| `price-check/` | The price check: page, its styles (`page.css`), its script (`calc.js`) and its own thank-you page (Netlify form `price-check`) |
 | `404.html` | Shown for any address that doesn't exist |
-| `css/site.css` | All styles. Colours come from the brand kit |
+| `css/site.css` | Styles for every page. Colours come from the brand kit |
 | `fonts/syne-bold.woff2` | Syne Bold, for headings only, cut down to Latin characters. Licence: `fonts/OFL.txt` (SIL Open Font License 1.1) |
 | `img/` | Logo, favicon, app icons and the night-sky background, copied unchanged from the brand kit (see below) |
 | `share-image-1200x630.png` | The picture a link to the site shows when it is shared |
@@ -47,5 +49,5 @@ The Syne font came from `github.com/google/fonts`, `ofl/syne/Syne[wght].ttf`, se
 
 1. Add new project, import from GitHub, pick this repository. No build command; publish directory `.`.
 2. Project configuration, Forms: Enable form detection, then redeploy.
-3. Read submissions in the Netlify dashboard: Forms > contact, and Forms > first-build for the five questions. After deploying, send one test through each. (In December 2026 Netlify showed email notifications as a Pro-plan feature, so they are not set up.)
+3. Read submissions in the Netlify dashboard: Forms > contact, Forms > first-build for the five questions, and Forms > price-check for the price check. After deploying, send one test through each. (In December 2026 Netlify showed email notifications as a Pro-plan feature, so they are not set up.)
 4. Domain management: add digitalsafari.app, then follow Netlify's DNS steps at the domain registrar.

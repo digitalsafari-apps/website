@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A free check for people who make and sell things. Type a few numbers about one product and see the lowest price that covers everything.">
+  <link rel="canonical" href="https://digitalsafari.app/price-check/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Digital Safari">
+  <meta property="og:title" content="Does your price cover your costs?">
+  <meta property="og:description" content="A free check for people who make and sell things. Type a few numbers about one product and see the lowest price that covers everything.">
+  <meta property="og:url" content="https://digitalsafari.app/price-check/">
+  <meta property="og:image" content="https://digitalsafari.app/share-image-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Digital Safari logo on a night sky">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Does your price cover your costs? Digital Safari</title>
+  <meta name="theme-color" content="#0b1220">
+
+  <link rel="icon" href="/img/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/app-icon-dark-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preload" href="/fonts/syne-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/price-check/page.css">
+  <script src="/price-check/calc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="top-logo" href="/" aria-label="Digital Safari, home">
+        <img src="/img/logo-dark-small.svg" alt="Digital Safari" width="171" height="25">
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band band-tight" aria-labelledby="title">
+      <div class="wrap narrow">
+        <h1 id="title">Does your price cover your costs?</h1>
+        <p class="section-lead">For people who make and sell things, such as soap, candles or baked goods.</p>
+        <p>This check is free, with nothing to pay later. Your numbers stay on this page: we don't store them or send them anywhere.</p>
+        <noscript><p class="error">This check needs JavaScript, which is turned off in your browser.</p></noscript>
+
+        <div class="calc form" role="group" aria-labelledby="ask-title">
+          <h2 id="ask-title">Your numbers, for one item</h2>
+          <p class="small">Made a batch? Divide its materials and minutes by the number you can sell. If you make 12 and 2 break, divide by 10.</p>
+          <div class="field">
+            <label for="materials">Materials<span class="spoken"> in dollars</span></label>
+            <div class="box"><span aria-hidden="true">$</span><input id="materials" type="text" inputmode="decimal" autocomplete="off" maxlength="24"></div>
+            <p class="error" id="materials-error" hidden>Use a plain number, such as 4.20</p>
+          </div>
+          <div class="field">
+            <label for="packaging">Packaging<span class="spoken"> in dollars</span></label>
+            <span class="hint" id="packaging-hint">Add postage if you pay it.</span>
+            <div class="box"><span aria-hidden="true">$</span><input id="packaging" type="text" inputmode="decimal" autocomplete="off" maxlength="24"></div>
+            <p class="error" id="packaging-error" hidden>Use a plain number, such as 4.20</p>
+          </div>
+          <div class="field">
+            <label for="minutes">Minutes to make it</label>
+            <div class="box"><input id="minutes" type="text" inputmode="decimal" autocomplete="off" maxlength="24"><span aria-hidden="true">min</span></div>
+            <p class="error" id="minutes-error" hidden>Use a plain number, such as 15</p>
+          </div>
+          <div class="field">
+            <label for="hourly">What an hour of your time is worth<span class="spoken"> in dollars</span></label>
+            <div class="box"><span aria-hidden="true">$</span><input id="hourly" type="text" inputmode="decimal" autocomplete="off" maxlength="24"></div>
+            <p class="error" id="hourly-error" hidden>Use a plain number, such as 4.20</p>
+          </div>
+          <div class="field">
+            <label for="percentFee">Selling fees: percentage of the price</label>
+            <span class="hint" id="percentFee-hint">Marketplace and card fees. None? Type 0.</span>
+            <div class="box"><input id="percentFee" type="text" inputmode="decimal" autocomplete="off" maxlength="24"><span aria-hidden="true">%</span></div>
+            <p class="error" id="percentFee-error" hidden>Use a plain number, such as 10</p>
+          </div>
+          <div class="field">
+            <label for="fixedFee">Selling fees: fixed amount per order<span class="spoken"> in dollars</span></label>
+            <span class="hint" id="fixedFee-hint">This assumes one item per order. None? Type 0.</span>
+            <div class="box"><span aria-hidden="true">$</span><input id="fixedFee" type="text" inputmode="decimal" autocomplete="off" maxlength="24"></div>
+            <p class="error" id="fixedFee-error" hidden>Use a plain number, such as 4.20</p>
+          </div>
+          <div class="field">
+            <label for="price">The price you charge now<span class="spoken"> in dollars</span></label>
+            <div class="box"><span aria-hidden="true">$</span><input id="price" type="text" inputmode="decimal" autocomplete="off" maxlength="24"></div>
+            <p class="error" id="price-error" hidden>Use a plain number, such as 4.20</p>
+          </div>
+        </div>
+
+        <div class="result">
+          <p id="waiting">Your answer appears here once every box is filled in.</p>
+          <div id="answer" hidden>
+            <h2 class="headline"><span id="lowest-label">Lowest price that covers everything</span> <strong id="lowest"></strong></h2>
+            <p id="verdict"></p>
+            <h3>The arithmetic</h3>
+            <table>
+              <tbody>
+                <tr><th scope="row">Materials</th><td id="s-materials"></td></tr>
+                <tr><th scope="row">Packaging and postage</th><td id="s-packaging"></td></tr>
+                <tr><th scope="row">Your time <span class="how" id="s-time-how"></span></th><td id="s-time"></td></tr>
+                <tr><th scope="row">Fixed selling fee <span class="how">one item per order</span></th><td id="s-fixed"></td></tr>
+                <tr><th scope="row">Percentage selling fee <span class="how" id="s-percent-how"></span></th><td id="s-percent"></td></tr>
+                <tr class="total"><th scope="row">What one item really costs you <span class="how" id="s-cost-how"></span></th><td id="s-cost"></td></tr>
+                <tr class="total"><th scope="row"><span id="s-keep-label"></span> <span class="how" id="s-keep-how"></span></th><td id="s-keep"></td></tr>
+                <tr class="total" id="s-lowest-row"><th scope="row">Lowest price that covers everything <span class="how" id="s-lowest-how"></span></th><td id="s-lowest"></td></tr>
+              </tbody>
+            </table>
+            <p class="small" id="why"></p>
+            <p class="small">Your time counts as a cost here. <span id="paid-in-full">At the lowest price you are paid for it in full, with little or nothing left over.</span></p>
+            <p class="small">Parts of a cent are shown to four decimal places.</p>
+          </div>
+          <p class="small">This is arithmetic on the numbers you typed, not financial advice. It leaves out anything you didn't enter, such as rent or equipment.</p>
+        </div>
+        <p class="spoken" id="spoken" role="status"></p>
+      </div>
+    </section>
+
+    <section class="band band-tight band-alt" aria-labelledby="all-title">
+      <div class="wrap narrow">
+        <h2 id="all-title">Want to do this for all your products?</h2>
+        <p>That would be a separate, paid tool. Leave your email and we'll tell you if it opens. It would cost money; the price isn't set yet.</p>
+        <form class="form" name="price-check" method="POST" action="/price-check/thanks/" data-netlify="true" netlify-honeypot="company-website" aria-labelledby="all-title">
+          <input type="hidden" name="subject" data-remove-prefix value="Website: price check (%{submissionId})">
+          <p class="honeypot" aria-hidden="true">
+            <label>Leave this empty: <input name="company-website" tabindex="-1" autocomplete="off"></label>
+          </p>
+          <p>
+            <label for="f-email">Your email <span class="optional">(optional)</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="254">
+          </p>
+          <p>
+            <label for="f-now">What do you use to work out prices now, and what does it cost you? <span class="optional">(optional)</span></label>
+            <textarea id="f-now" name="prices-now" rows="3" maxlength="2000"></textarea>
+          </p>
+          <p class="small">Only these two boxes are sent, never the numbers you typed above.</p>
+          <p><button class="button" type="submit">Send</button></p>
+        </form>
+
+        <h2 id="privacy">Privacy on this page</h2>
+        <ul class="plain">
+          <li>The numbers you type into the check are worked out in your browser. They are not sent to us or saved.</li>
+          <li>If you send the form, we receive your email and your answer, whichever you filled in. We use the email only to tell you if the tool for all your products opens, and the answer to decide what to build.</li>
+          <li>Our web host, Netlify, stores what you send, with your IP address, and checks it for spam with Akismet. We don't sell your details or share them with anyone else.</li>
+          <li>To have your details deleted, send this form again with the same email and write "delete my details" in the question box. We can't match an answer sent without an email to a person, so we can't find those to delete them.</li>
+          <li>This page sets no cookies and runs no tracking. See also the site's <a href="/#privacy">privacy note</a>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p class="small">© 2026 Digital Safari, LLC · <a href="/">Home</a> · <a href="#privacy">Privacy</a></p>
+    </div>
+  </footer>
+</body>
+</html>

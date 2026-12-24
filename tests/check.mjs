@@ -7,9 +7,10 @@
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const pages = ["index.html", "thanks/index.html", "thanks/done/index.html", "404.html"];
+const pages = ["index.html", "thanks/index.html", "thanks/done/index.html", "price-check/index.html", "price-check/thanks/index.html", "404.html"];
 let failures = 0;
 
 function check(name, ok, detail = "") {
@@ -28,7 +29,7 @@ function servedTextFiles(dir = "") {
     const rel = dir ? `${dir}/${name}` : name;
     if ([".git", "tests", "README.md", "node_modules"].includes(rel)) continue;
     if (statSync(join(root, rel)).isDirectory()) out.push(...servedTextFiles(rel));
-    else if (/\.(html|css|svg|txt|webmanifest|toml)$/.test(name)) out.push(rel);
+    else if (/\.(html|css|js|svg|txt|webmanifest|toml)$/.test(name)) out.push(rel);
   }
   return out;
 }
@@ -111,6 +112,65 @@ check("the privacy note says IP addresses are stored", /stores your IP address w
 check("the privacy note covers the questions", /five optional questions/.test(index) && /answers that were sent without an email/.test(index));
 check("the questions form has no file upload field", !/type="file"/.test(qForm));
 
+// 2c. The price check: the one page with a script of our own.
+const PRICE = "price-check/index.html";
+const price = html[PRICE];
+const priceScript = read("price-check/calc.js");
+const pForm = (price.match(/<form\b[\s\S]*?<\/form>/) || [""])[0];
+check("the price check has exactly one form, called price-check", (price.match(/<form\b/g) || []).length === 1 && /<form\b[^>]*\bname="price-check"/.test(pForm));
+check("the price check form is a Netlify form that goes to its own thank-you page", /\bdata-netlify="true"/.test(pForm) && /\baction="\/price-check\/thanks\/"/.test(pForm) && /\bmethod="POST"/i.test(pForm));
+check("the price check form has its hidden honeypot", /netlify-honeypot="company-website"/.test(pForm) && /<p class="honeypot"[^>]*>\s*<label>[^<]*<input name="company-website"/.test(pForm));
+check("the price check form sends only the email and the question",
+  JSON.stringify([...pForm.matchAll(/\sname="([^"]+)"/g)].map((m) => m[1])) === JSON.stringify(["price-check", "subject", "company-website", "email", "prices-now"]));
+const outsideForm = price.replace(pForm, "");
+check("the seven number boxes sit outside the form and have no name, so they can't be sent",
+  (outsideForm.match(/<input\b/g) || []).length === 7 && !/<input\b[^>]*\s(name|form)=/.test(outsideForm));
+check("nothing in the price check form is required", !/\srequired(\s|>|=)/.test(pForm));
+check("the price check script can't send or save anything",
+  !/fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|Storage|indexedDB|cookie|Image|location|history|\.src|\.href|\.action|createElement|innerHTML|import|eval|console/.test(priceScript));
+check("the price check says it is free, and that the other tool is not",
+  /This check is free, with nothing to pay later\./.test(price) && /It would cost money; the price isn't set yet\./.test(price));
+check("the price check says it is arithmetic, not financial advice", /arithmetic on the numbers you typed, not financial advice/.test(price));
+check("the price check says the fixed fee assumes one item per order", /This assumes one item per order\./.test(price));
+
+const { parse, work, money, fine, CENT } = createRequire(import.meta.url)("../price-check/calc.js");
+const sums = (materials, packaging, minutes, hourly, percentFee, fixedFee, now) => {
+  const r = work(Object.fromEntries(Object.entries({ materials, packaging, minutes, hourly, percentFee, fixedFee, price: now }).map(([k, v]) => [k, parse(v)])));
+  return [r.cost, r.keep, r.lowest].map((c) => (c === null ? "none" : c < 0n ? `-${money(-c)}` : money(c))).join(" ");
+};
+for (const [name, args, want] of [
+  ["the candle in the plan", ["4.20", "0.80", "15", "20", "10", "0.30", "12"], "$11.50 $0.50 $11.45"],
+  ["a price that is too low", ["4.20", "0.80", "15", "20", "10", "0.30", "10"], "$11.30 -$1.30 $11.45"],
+  ["no selling fees", ["4.20", "0.80", "15", "20", "0", "0", "10"], "$10.00 $0.00 $10.00"],
+  ["a fee of exactly 100%", ["1", "0", "0", "0", "100", "0", "5"], "$6.00 -$1.00 none"],
+  ["a fee just under 100%", ["1", "0", "0", "0", "99.99", "0", "5"], "$6.00 -$1.00 $10,000.00"],
+  ["all zeros", ["0", "0", "0", "0", "0", "0", "0"], "$0.00 $0.00 $0.00"],
+  ["parts of a cent are added first and rounded up once", ["0.125", "0", "10", "20", "0", "0", "3.46"], "$3.46 $0.00 $3.46"],
+  ["a loss of part of a cent is still a loss", ["1", "0", "0", "0", "6.5", "0.45", "1.55"], "$1.56 -$0.01 $1.56"],
+  ["a batch cost pasted from a calculator", ["3.3333333333", "0", "1.66666667", "20", "0", "0", "5"], "$3.89 $1.11 $3.89"],
+  ["calculator dust doesn't turn break-even into a loss", ["1.50", "0.25", "6.6666666667", "18", "0", "0", "3.75"], "$3.75 $0.00 $3.75"],
+]) check(`sums: ${name}`, sums(...args) === want, `${sums(...args)}, expected ${want}`);
+check("parts of a cent are shown in the arithmetic", fine(CENT * 25n / 2n) === "$0.125" && fine(CENT * 420n) === "$4.20", fine(CENT * 25n / 2n));
+for (const [text, ok] of [["$4.20", true], [" 10 % ", true], ["1,200", true], [".5", true], ["", false], [".", false], ["-1", false], ["4,20", false], ["1e3", false], ["abc", false], ["5.", true], ["3.3333333333333333", true], ["1.2.3", false]])
+  check(`the number "${text}" is ${ok ? "accepted" : "refused"}`, (parse(text) !== null) === ok);
+{ // The lowest price, checked a second way: it covers everything and one cent less does not.
+  // The second way uses its own fractions: x covers when x*(100% - fee) >= all the rest,
+  // give or take $0.00005, which is 30,000 here.
+  let seed = 1, bad = 0;
+  const next = (max) => (seed = (seed * 48271) % 2147483647) % max;
+  for (let i = 0; i < 20000; i++) {
+    const [materials, packaging, fixedFee] = [next(500000), next(50000), next(20000)]; // ten-thousandths of a dollar
+    const [minutes, hourly, percent, now] = [next(1200), next(8000), next(9990), next(9000)]; // tenths, cents, hundredths of a percent, cents
+    const r = work({ materials: parse((materials / 1e4).toFixed(4)), packaging: parse((packaging / 1e4).toFixed(4)), fixedFee: parse((fixedFee / 1e4).toFixed(4)),
+      minutes: parse((minutes / 10).toFixed(1)), hourly: parse((hourly / 100).toFixed(2)), percentFee: parse((percent / 100).toFixed(2)), price: parse((now / 100).toFixed(2)) });
+    const rest = BigInt(materials + packaging + fixedFee) * 6n + BigInt(minutes) * BigInt(hourly); // dollars x 60,000, exact
+    const spare = (cents) => cents * 600n * BigInt(10000 - percent) - rest * 10000n;
+    const keepsRight = r.keep >= 0n ? spare(BigInt(now)) >= -30000n : spare(BigInt(now)) < -30000n;
+    if (spare(r.lowest) < -30000n || (r.lowest > 0n && spare(r.lowest - 1n) >= 0n) || !keepsRight) bad++;
+  }
+  check("sums: the lowest price, and profit or loss, are right on 20,000 made-up products", bad === 0, `${bad} wrong`);
+}
+
 // 3. Footer links: Instagram, Bluesky and GitHub, and nothing else outside the site.
 const expectedLinks = [
   "https://www.instagram.com/digisafariapp",
@@ -127,21 +187,27 @@ check("external links are exactly the three social links",
 for (const [p, text] of Object.entries(html)) {
   const loads = [...text.matchAll(/<(?:script|img|link|source|iframe)\b[^>]*\b(?:src|href|srcset)=["']((?:https?:)?\/\/[^"']+)["']/g)]
     .map((m) => m[1])
-    .filter((u) => !/^https:\/\/digitalsafari\.app\/$/.test(u)); // the canonical link
+    .filter((u) => !/^https:\/\/digitalsafari\.app\/(price-check\/)?$/.test(u)); // the canonical links
   check(`${p} loads nothing from another host`, loads.length === 0, loads.join(", "));
-  // Only JSON-LD data blocks are allowed: browsers never run them.
   const scripts = text.match(/<script\b[^>]*>/gi) || [];
+  const csp = (text.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1] || "";
+  if (p === PRICE) {
+    check(`${p} has one script, our own`, scripts.join() === '<script src="/price-check/calc.js" defer>', scripts.join(" "));
+    check(`${p} sets a Content-Security-Policy that allows only our own files and blocks background sending`,
+      /default-src 'none'/.test(csp) && /script-src 'self'/.test(csp) && /connect-src 'none'/.test(csp) && /form-action 'self'/.test(csp) && !/https?:|\*|unsafe/.test(csp), csp);
+    continue;
+  }
+  // Only JSON-LD data blocks are allowed: browsers never run them.
   check(`${p} has no scripts (JSON-LD data blocks only)`,
     scripts.every((t) => /\stype="application\/ld\+json"/.test(t) && !/\ssrc\s*=/i.test(t)), scripts.join(" "));
   for (const m of text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
     let ok = true; try { JSON.parse(m[1]); } catch { ok = false; }
     check(`${p} JSON-LD block parses`, ok);
   }
-  const csp = (text.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1] || "";
   check(`${p} sets a Content-Security-Policy that allows only the site's own files and no scripts`,
     /default-src 'self'/.test(csp) && /script-src 'none'/.test(csp) && /form-action 'self'/.test(csp) && !/https?:|\*|unsafe/.test(csp), csp);
 }
-const css = read("css/site.css");
+const css = read("css/site.css") + read("price-check/page.css");
 check("the stylesheet loads nothing from another host", !/url\(\s*["']?(https?:)?\/\//.test(css) && !/@import/.test(css));
 
 // 5. Every local file a page or the stylesheet points to exists.

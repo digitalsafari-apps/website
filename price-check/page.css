@@ -1,0 +1,29 @@
+/* Only for /price-check/. Colours and shared parts come from /css/site.css. */
+:root { --error: #a11212; } /* 8:1 on white; not a brand colour, used only for mistakes */
+[hidden] { display: none !important; }
+h1 { font-size: clamp(1.9rem, 7vw, 3rem); }
+
+.field { margin-bottom: 1.25rem; }
+.hint { display: block; font-size: 0.95rem; color: var(--muted-on-white); margin: -0.2rem 0 0.35rem; }
+.box { display: flex; align-items: center; gap: 0.5rem; max-width: 16rem; }
+.box span { min-width: 1ch; color: var(--muted-on-white); }
+.error { margin: 0.35rem 0 0; font-weight: 600; color: var(--error); }
+.calc input[aria-invalid="true"] { border: 2px solid var(--error); }
+
+#privacy { margin-top: 3rem; }
+
+.result { margin-top: 2rem; padding: 1.25rem; border: 2px solid var(--navy); border-radius: 8px; overflow-x: auto; }
+.result > :first-child, .result > p:last-child { margin-top: 0; }
+.result > p:last-child { margin-bottom: 0; }
+.headline { font-family: var(--body); font-size: 1.1rem; margin-bottom: 0.5rem; }
+.headline strong { display: block; font-size: clamp(2.5rem, 13vw, 3.75rem); line-height: 1.1; overflow-wrap: anywhere; }
+#verdict { font-size: 1.15rem; font-weight: 600; }
+
+.result table { width: 100%; border-collapse: collapse; }
+.result th { text-align: left; font-weight: 400; }
+.result th, .result td { padding: 0.55rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+.result td { text-align: right; padding-left: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.result .total th, .result .total td { font-weight: 600; }
+.how { display: block; font-size: 0.9rem; font-weight: 400; color: var(--muted-on-white); overflow-wrap: anywhere; }
+
+.spoken { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
