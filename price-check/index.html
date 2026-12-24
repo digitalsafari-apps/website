@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://digitalsafari.app/price-check/calc.js https://www.digitalsafari.app/price-check/calc.js https://digitalsafari-app.netlify.app/price-check/calc.js; connect-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yTv8D9XpX8HoOyG+JGNDRRnq/2PuWzf7QhpC/bverKs=' https://digitalsafari.app/price-check/calc.js https://www.digitalsafari.app/price-check/calc.js https://digitalsafari-app.netlify.app/price-check/calc.js; connect-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A free check for people who make and sell things. Type a few numbers about one product and see the lowest price that covers everything.">
   <link rel="canonical" href="https://digitalsafari.app/price-check/">
@@ -27,7 +27,7 @@
   <link rel="preload" href="/fonts/syne-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/price-check/page.css">
-  <script src="/price-check/calc.js" defer></script>
+  <script src="/price-check/calc.js" integrity="sha256-yTv8D9XpX8HoOyG+JGNDRRnq/2PuWzf7QhpC/bverKs=" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +44,7 @@
     <section class="band band-tight" aria-labelledby="title">
       <div class="wrap narrow">
         <h1 id="title">Does your price cover your costs?</h1>
-        <p class="section-lead">For people who make and sell things, such as soap, candles or baked goods.</p>
+        <p class="section-lead">For people who make and sell things, such as soap, candles or anything else you make.</p>
         <p>This check is free, with nothing to pay later. Your numbers stay on this page: we don't store them or send them anywhere.</p>
         <noscript><p class="error">This check needs JavaScript, which is turned off in your browser.</p></noscript>
 
@@ -154,6 +154,12 @@
 
   <footer class="foot">
     <div class="wrap foot-row">
+      <img src="/img/logo-dark-small.svg" alt="" width="137" height="20">
+      <nav aria-label="Elsewhere">
+        <a href="https://www.instagram.com/digisafariapp">Instagram</a>
+        <a href="https://bsky.app/profile/digisafariapp.bsky.social">Bluesky</a>
+        <a href="https://github.com/digitalsafari-apps">GitHub</a>
+      </nav>
       <p class="small">© 2026 Digital Safari, LLC · <a href="/">Home</a> · <a href="#privacy">Privacy</a></p>
     </div>
   </footer>

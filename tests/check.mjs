@@ -8,6 +8,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { createHash } from "node:crypto";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const pages = ["index.html", "thanks/index.html", "thanks/done/index.html", "price-check/index.html", "price-check/thanks/index.html", "404.html"];
@@ -127,7 +128,7 @@ check("the seven number boxes sit outside the form and have no name, so they can
   (outsideForm.match(/<input\b/g) || []).length === 7 && !/<input\b[^>]*\s(name|form)=/.test(outsideForm));
 check("nothing in the price check form is required", !/\srequired(\s|>|=)/.test(pForm));
 check("the price check script can't send or save anything",
-  !/fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|Storage|indexedDB|cookie|Image|location|history|\.src|\.href|\.action|createElement|innerHTML|import|eval|console/.test(priceScript));
+  !/fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|Storage|indexedDB|cookie|Image|location|history|\.src|\.href|\.action|createElement|innerHTML|outerHTML|insertAdjacent|document\.write|postMessage|navigator|\bopen\(|Function\(|setTimeout\(\s*["'`]|setAttribute\(\s*["'`](?!aria-)|[\w)\]]\s*\[\s*["'`]|import|eval|console/.test(priceScript));
 check("the price check says it is free, and that the other tool is not",
   /This check is free, with nothing to pay later\./.test(price) && /It would cost money; the price isn't set yet\./.test(price));
 check("the price check says it is arithmetic, not financial advice", /arithmetic on the numbers you typed, not financial advice/.test(price));
@@ -179,9 +180,12 @@ const expectedLinks = [
 ];
 const externalLinks = Object.values(html).flatMap((text) =>
   [...text.matchAll(/<a\b[^>]*\bhref=["']((?:https?:)?\/\/[^"']+)["']/g)].map((m) => m[1]));
-check("external links are exactly the three social links",
-  JSON.stringify(externalLinks.sort()) === JSON.stringify([...expectedLinks].sort()),
-  externalLinks.join(", "));
+check("the only external links are the three social links",
+  externalLinks.every((u) => expectedLinks.includes(u)), externalLinks.join(", "));
+for (const p of ["index.html", PRICE]) {
+  const own = [...html[p].matchAll(/<a\b[^>]*\bhref=["']((?:https?:)?\/\/[^"']+)["']/g)].map((m) => m[1]);
+  check(`${p} links to all three social profiles, once each`, JSON.stringify(own.sort()) === JSON.stringify([...expectedLinks].sort()), own.join(", "));
+}
 
 // 4. Nothing is loaded from another host (no fonts, scripts or trackers).
 for (const [p, text] of Object.entries(html)) {
@@ -192,12 +196,14 @@ for (const [p, text] of Object.entries(html)) {
   const scripts = text.match(/<script\b[^>]*>/gi) || [];
   const csp = (text.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1] || "";
   if (p === PRICE) {
-    check(`${p} has one script, our own`, scripts.join() === '<script src="/price-check/calc.js" defer>', scripts.join(" "));
-    // calc.js is named by its full address: 'self' would also let in the badge
-    // script that Netlify adds to every page (/.netlify/scripts/hud).
+    // calc.js is named by its hash (with a matching integrity attribute) and by
+    // its full address: 'self' would also let in the badge script that Netlify
+    // adds to every page (/.netlify/scripts/hud).
+    const hash = "sha256-" + createHash("sha256").update(readFileSync(join(root, "price-check/calc.js"))).digest("base64");
+    check(`${p} has one script, our own, with calc.js's current hash`, scripts.join() === `<script src="/price-check/calc.js" integrity="${hash}" defer>`, scripts.join(" "));
     const hosts = ["https://digitalsafari.app", "https://www.digitalsafari.app", "https://digitalsafari-app.netlify.app"];
     check(`${p} sets a Content-Security-Policy that lets only calc.js run and blocks background sending`,
-      csp === `default-src 'none'; script-src ${hosts.map((h) => `${h}/price-check/calc.js`).join(" ")}; connect-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'`, csp);
+      csp === `default-src 'none'; script-src '${hash}' ${hosts.map((h) => `${h}/price-check/calc.js`).join(" ")}; connect-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'`, csp);
     continue;
   }
   // Only JSON-LD data blocks are allowed: browsers never run them.
@@ -229,7 +235,7 @@ for (const ref of refs) {
 for (const [p, text] of Object.entries(html)) {
   for (const img of text.match(/<img\b[^>]*>/g) || []) {
     // alt="" only for the footer logo, which repeats the header logo's name.
-    const footerLogo = p === "index.html" && /\bwidth="137"/.test(img);
+    const footerLogo = (p === "index.html" || p === PRICE) && /\bwidth="137"/.test(img);
     check(`${p}: image has alt text, width and height`,
       (footerLogo ? /\salt=""/ : /\salt="[^"]+"/).test(img) && /\bwidth="\d+"/.test(img) && /\bheight="\d+"/.test(img), img);
   }
