@@ -9,7 +9,7 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const pages = ["index.html", "thanks/index.html", "404.html"];
+const pages = ["index.html", "thanks/index.html", "thanks/done/index.html", "404.html"];
 let failures = 0;
 
 function check(name, ok, detail = "") {
@@ -95,6 +95,21 @@ check("the deletion route is stated", /delete my details/.test(index) && /name="
 const emailInput = (index.match(/<input\b[^>]*\bname="email"[^>]*>/) || [""])[0];
 check("email is required", /\srequired(\s|>|=)/.test(emailInput) && /\btype="email"/.test(emailInput), emailInput);
 check("no file upload field", !/type="file"/.test(index));
+
+// 2b. The five optional questions, on the thank-you page only.
+const thanks = html["thanks/index.html"];
+const qForm = (thanks.match(/<form\b[\s\S]*?<\/form>/) || [""])[0];
+check("the thank-you page has exactly one form, called first-build", (thanks.match(/<form\b/g) || []).length === 1 && /<form\b[^>]*\bname="first-build"/.test(qForm));
+check("the questions form is a Netlify form that goes to /thanks/done/", /\bdata-netlify="true"/.test(qForm) && /\baction="\/thanks\/done\/"/.test(qForm) && /\bmethod="POST"/i.test(qForm));
+check("the questions form has its hidden honeypot", /netlify-honeypot="company-website"/.test(qForm) && /<p class="honeypot"[^>]*>\s*<label>[^<]*<input name="company-website"/.test(qForm));
+check("there are four choice questions and one open one", (qForm.match(/<fieldset>/g) || []).length === 4 && (qForm.match(/<textarea\b/g) || []).length === 1);
+check("no question is required", !/\srequired(\s|>|=)/.test(qForm));
+check("no answer is ticked beforehand", !/\schecked(\s|>|=)/.test(qForm));
+check("the page says nothing is on sale", /Nothing is on sale yet/.test(thanks));
+check("every choice question can be declined", (qForm.match(/value="rather-not-say"/g) || []).length === 4);
+check("the privacy note says IP addresses are stored", /stores your IP address with each form/.test(index));
+check("the privacy note covers the questions", /five optional questions/.test(index) && /answers that were sent without an email/.test(index));
+check("the questions form has no file upload field", !/type="file"/.test(qForm));
 
 // 3. Footer links: Instagram, Bluesky and GitHub, and nothing else outside the site.
 const expectedLinks = [

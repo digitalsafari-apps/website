@@ -6,6 +6,7 @@ The one-page company website for digitalsafari.app: who we are, what we do, one 
 
 - One page; no product pages. No project is named on the site.
 - One early-access sign-up form (email required; an optional note, where people also ask for deletion). Submissions are stored in Netlify Forms and read in the Netlify dashboard.
+- Five optional questions on the thank-you page, after sign-up. None is required, no product is named, and the page says nothing is on sale.
 - No phone number and no street address anywhere.
 - Footer links: Instagram, Bluesky, GitHub.
 - Hosting: Netlify's free plan, first on a netlify.app address, then on digitalsafari.app.
@@ -17,7 +18,8 @@ The one-page company website for digitalsafari.app: who we are, what we do, one 
 | Path | What it is |
 |---|---|
 | `index.html` | The page |
-| `thanks/index.html` | Where the form sends people after they press Notify me |
+| `thanks/index.html` | Where the form sends people after they press Notify me; holds the five optional questions (Netlify form `first-build`) |
+| `thanks/done/index.html` | Shown after the questions are sent |
 | `404.html` | Shown for any address that doesn't exist |
 | `css/site.css` | All styles. Colours come from the brand kit |
 | `fonts/syne-bold.woff2` | Syne Bold, for headings only, cut down to Latin characters. Licence: `fonts/OFL.txt` (SIL Open Font License 1.1) |
@@ -45,5 +47,5 @@ The Syne font came from `github.com/google/fonts`, `ofl/syne/Syne[wght].ttf`, se
 
 1. Add new project, import from GitHub, pick this repository. No build command; publish directory `.`.
 2. Project configuration, Forms: Enable form detection, then redeploy.
-3. Read submissions in the Netlify dashboard: Forms > contact. (In December 2026 Netlify showed email notifications as a Pro-plan feature, so they are not set up.)
+3. Read submissions in the Netlify dashboard: Forms > contact, and Forms > first-build for the five questions. After deploying, send one test through each. (In December 2026 Netlify showed email notifications as a Pro-plan feature, so they are not set up.)
 4. Domain management: add digitalsafari.app, then follow Netlify's DNS steps at the domain registrar.

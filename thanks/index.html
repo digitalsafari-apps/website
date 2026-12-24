@@ -28,7 +28,66 @@
     <div class="wrap narrow">
       <h1>Thank you.</h1>
       <p>You're on the early-access list. If you asked us to delete your details, we will.</p>
-      <p><a class="button" href="/">Back to the home page</a></p>
+
+      <h2 id="q-title">Help us build the right thing first</h2>
+      <p>Five quick questions, all optional. Nothing is on sale yet, and your place on the list doesn't depend on your answers.</p>
+      <form class="form" name="first-build" method="POST" action="/thanks/done/" data-netlify="true" netlify-honeypot="company-website" aria-labelledby="q-title">
+        <input type="hidden" name="subject" data-remove-prefix value="Website: five questions (%{submissionId})">
+        <p class="honeypot" aria-hidden="true">
+          <label>Leave this empty: <input name="company-website" tabindex="-1" autocomplete="off"></label>
+        </p>
+
+        <fieldset>
+          <legend>1. Which of these did you do most recently?</legend>
+          <label><input type="radio" name="did-last" value="shopping"> Checked what's in a product before buying it</label>
+          <label><input type="radio" name="did-last" value="pricing"> Worked out what to charge for something I make</label>
+          <label><input type="radio" name="did-last" value="work-bills"> Checked bills or records at work</label>
+          <label><input type="radio" name="did-last" value="other"> A different kind of check</label>
+          <label><input type="radio" name="did-last" value="none"> None of these</label>
+          <label><input type="radio" name="did-last" value="rather-not-say"> Rather not say</label>
+          <label for="q-other">If a different kind, what was it? <span class="optional">(optional)</span></label>
+          <input id="q-other" name="did-last-other" type="text" maxlength="200">
+          <p class="small">If you picked "None of these" or "Rather not say", you can skip questions 2 to 5.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. When did you last do the thing you picked?</legend>
+          <label><input type="radio" name="last-time" value="this-week"> This week</label>
+          <label><input type="radio" name="last-time" value="this-month"> This month</label>
+          <label><input type="radio" name="last-time" value="longer"> Longer ago</label>
+          <label><input type="radio" name="last-time" value="rather-not-say"> Rather not say</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. How did you do it that time?</legend>
+          <label><input type="radio" name="how" value="by-hand"> By hand, or in a spreadsheet</label>
+          <label><input type="radio" name="how" value="free-app"> A free app or website</label>
+          <label><input type="radio" name="how" value="paid-app"> An app or service that costs money</label>
+          <label><input type="radio" name="how" value="other"> Another way</label>
+          <label><input type="radio" name="how" value="rather-not-say"> Rather not say</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. What have you, or your employer, paid for help with the thing you picked in the last 12 months?</legend>
+          <label><input type="radio" name="paid" value="nothing"> Nothing</label>
+          <label><input type="radio" name="paid" value="under-50"> Under $50</label>
+          <label><input type="radio" name="paid" value="50-500"> $50 to $500</label>
+          <label><input type="radio" name="paid" value="over-500"> More than $500</label>
+          <label><input type="radio" name="paid" value="rather-not-say"> Rather not say</label>
+        </fieldset>
+
+        <p>
+          <label for="q-wrong">5. What went wrong that time, if anything? <span class="optional">(please leave out health details, names, and anything from customer or patient records)</span></label>
+          <textarea id="q-wrong" name="went-wrong" rows="4" maxlength="2000"></textarea>
+        </p>
+        <p>
+          <label for="q-email">Your email, only if we may ask one follow-up question <span class="optional">(optional)</span></label>
+          <input id="q-email" name="email" type="email" autocomplete="email" maxlength="254">
+        </p>
+        <p class="small">Without an email, we won't try to match your answers to you. See <a href="/#privacy">Privacy</a>.</p>
+        <p><button class="button" type="submit">Send answers</button></p>
+      </form>
+      <p><a href="/">No thanks, back to the home page</a></p>
     </div>
   </main>
 </body>

@@ -159,6 +159,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   background: var(--white);
   color: var(--ink);
 }
+.form fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 0 0 1.25rem; padding: 0.9rem 1rem; }
+.form legend { font-weight: 600; padding: 0 0.35rem; }
+.form fieldset label { font-weight: 400; margin: 0; padding: 0.55rem 0; }
+.form input[type="radio"] { width: 1.15rem; height: 1.15rem; margin: 0 0.5rem 0 0; vertical-align: -0.15rem; accent-color: var(--navy); }
 .optional { font-weight: 400; color: var(--muted-on-white); }
 .small { font-size: 0.9rem; color: var(--muted-on-white); }
 .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
