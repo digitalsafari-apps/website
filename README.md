@@ -53,3 +53,4 @@ The Syne font came from `github.com/google/fonts`, `ofl/syne/Syne[wght].ttf`, se
 2. Project configuration, Forms: Enable form detection, then redeploy.
 3. Read submissions in the Netlify dashboard: Forms > contact, Forms > first-build for the five questions, and Forms > price-check for the price check. After deploying, send one test through each. (In December 2026 Netlify showed email notifications as a Pro-plan feature, so they are not set up.)
 4. Domain management: add digitalsafari.app, then follow Netlify's DNS steps at the domain registrar.
+5. If a push does not appear on the site, look at the Deploys page in Netlify. Netlify may not build a push it skipped while builds were stopped; the next push to `main` publishes everything on `main`.
