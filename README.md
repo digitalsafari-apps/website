@@ -31,6 +31,8 @@ The one-page company website for digitalsafari.app: who we are, what we do, one 
 | `netlify.toml` | Netlify settings: no build, security headers, and keeps `tests/`, this README and `netlify.toml` off the public site |
 | `tests/check.mjs` | The checks; run `node tests/check.mjs` (Node 18 or later, no installs). Extra phrases that must never appear can be listed, one per line (lines starting with `#` are skipped), in a file kept outside the repository: `node tests/check.mjs --private-terms <file>`. Without that file those phrases are not checked. |
 
+The price check's policy names `calc.js` by its full address, so the badge script that Netlify adds to pages can't run beside people's numbers. If the domain changes, change it there too. On any other address, such as a deploy preview, the sums don't run.
+
 The Content-Security-Policy is set in each page's `<meta>` tag, not in `netlify.toml`, so that it doesn't stop the logo SVGs' own styles (the Footsteps animation and the favicon's dark-mode switch).
 
 ## Where the brand files come from

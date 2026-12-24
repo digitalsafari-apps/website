@@ -193,8 +193,11 @@ for (const [p, text] of Object.entries(html)) {
   const csp = (text.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1] || "";
   if (p === PRICE) {
     check(`${p} has one script, our own`, scripts.join() === '<script src="/price-check/calc.js" defer>', scripts.join(" "));
-    check(`${p} sets a Content-Security-Policy that allows only our own files and blocks background sending`,
-      /default-src 'none'/.test(csp) && /script-src 'self'/.test(csp) && /connect-src 'none'/.test(csp) && /form-action 'self'/.test(csp) && !/https?:|\*|unsafe/.test(csp), csp);
+    // calc.js is named by its full address: 'self' would also let in the badge
+    // script that Netlify adds to every page (/.netlify/scripts/hud).
+    const hosts = ["https://digitalsafari.app", "https://www.digitalsafari.app", "https://digitalsafari-app.netlify.app"];
+    check(`${p} sets a Content-Security-Policy that lets only calc.js run and blocks background sending`,
+      csp === `default-src 'none'; script-src ${hosts.map((h) => `${h}/price-check/calc.js`).join(" ")}; connect-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'`, csp);
     continue;
   }
   // Only JSON-LD data blocks are allowed: browsers never run them.
