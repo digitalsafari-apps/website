@@ -1,6 +1,7 @@
-# Plain static site: no build step. Netlify serves this folder as it is.
+# Plain static site: no build step. Netlify publishes the site/ folder as it is;
+# everything outside it stays off the public site.
 [build]
-  publish = "."
+  publish = "site"
   command = ""
 
 # Security headers for every file. The Content-Security-Policy is set in
@@ -16,7 +17,8 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Strict-Transport-Security = "max-age=31536000"
 
-# Keep the repository's own files off the public site.
+# A second lock, in case the publish folder above is ever changed back. On its own
+# it is not enough: it stops /README.md but not the same file asked for as /readme.md.
 [[redirects]]
   from = "/tests/*"
   to = "/404.html"
@@ -31,6 +33,36 @@
 
 [[redirects]]
   from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/AGENTS.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/GEMINI.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/REVIEW_RULES.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.github/*"
   to = "/404.html"
   status = 404
   force = true
