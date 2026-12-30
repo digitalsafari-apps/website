@@ -1,0 +1,79 @@
+# Checks that a pull request's description holds a filled-in 3-Path Innovation Brief, and a 4-Tier Audit if it is blocked.
+# It starts by itself, reads only the description and labels, and has no token rights, no secret and no copy of the code.
+# It proves the lines are filled in, not that they are true: the reviewers judge that (REVIEW_RULES.md).
+# The layout it expects is .github/pull_request_template.md.
+name: innovation-brief
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review, labeled, unlabeled]
+permissions: {}
+concurrency:
+  group: innovation-brief-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  innovation-brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check the description
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        run: |
+          python3 -I - <<'PY'
+          import json, os, re, sys
+          body = re.sub(r"<!--.*?(-->|\Z)", "", (os.environ.get("BODY") or "").replace("\r", ""), flags=re.S)
+          labels = [str(l).strip().lower() for l in json.loads(os.environ.get("LABELS") or "[]")]
+          problems = []
+
+          def section(title):
+              found = re.search(r"^##[ \t]+" + re.escape(title) + r"[ \t]*\n(.*?)(?=^##?[ \t]|\Z)", body, re.S | re.M | re.I)
+              if not found:
+                  problems.append(f'The section "## {title}" is missing.')
+              return found.group(1) if found else None
+
+          def answer(text, start):
+              found = re.search(r"^[-*][ \t]+\*\*" + re.escape(start) + r"[^*\n]*\*\*(.*?)(?=^[-*][ \t]+\*\*|\Z)", text, re.S | re.M | re.I)
+              return " ".join(found.group(1).split()).lstrip(": ") if found else ""
+
+          def need(text, start, name):
+              said = answer(text, start)
+              words = re.findall(r"[^\W\d_]\w*", said)
+              filler = re.match(r"\W*(todo\b\s*[:\-]|tbd\b|to be (filled|decided|added|written|done)\b|(i )?will (add|fill)\b)", said, re.I)
+              if filler or len(words) < 4 or len(set(w.lower() for w in words)) < 3:
+                  problems.append(f'"{name}" needs a real answer (at least a short sentence).')
+
+          brief = section("3-Path Innovation Brief")
+          if brief is not None:
+              need(brief, "Path A", "Path A (Conventional)")
+              need(brief, "Path B", "Path B (Lateral / Zero-Bloat)")
+              need(brief, "Path C", "Path C (First-Principles Moonshot)")
+              need(brief, "Evidence for the choice", "Evidence for the choice")
+              paths = [answer(brief, "Path " + p).lower() for p in "ABC"]
+              if len(set(paths)) < 3:
+                  problems.append("Paths A, B and C must be three different answers.")
+              chosen = re.fullmatch(r"(?:path )?([abc])\.?", answer(brief, "Chosen path").strip("*` ").lower())
+              if not chosen:
+                  problems.append('"Chosen path" must be A, B or C, and nothing else.')
+              elif chosen.group(1) == "a":
+                  need(brief, "If A, the limit, security or reliability proof that B fails", "Proof that B fails")
+                  need(brief, "If A, the limit, security or reliability proof that C fails", "Proof that C fails")
+
+          status = section("Status")
+          blocked = any(re.search(r"\bblocked\b", l) for l in labels)
+          if status is not None:
+              said = answer(status, "Blocked").strip("*`. ").lower()
+              if said not in ("yes", "no"):
+                  problems.append('"Blocked" must be yes or no.')
+              blocked = blocked or said == "yes"
+          if blocked:
+              audit = section("4-Tier Audit")
+              if audit is not None:
+                  for start in ("Cause", "Tier 1", "Tier 2", "Tier 3", "Tier 4", "What stands in the way"):
+                      need(audit, start, start)
+
+          for problem in problems:
+              print(f"::error title=Innovation brief::{problem}")
+          print("Not ready to merge." if problems else "The brief is filled in.")
+          sys.exit(1 if problems else 0)
+          PY

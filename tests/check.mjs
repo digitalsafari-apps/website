@@ -10,7 +10,8 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const root = join(repo, "site"); // the only folder Netlify publishes
 const pages = ["index.html", "thanks/index.html", "thanks/done/index.html", "price-check/index.html", "price-check/thanks/index.html", "404.html"];
 let failures = 0;
 
@@ -23,17 +24,16 @@ function read(p) {
   return readFileSync(join(root, p), "utf8");
 }
 
-// Every served text file (the tests folder and README are not served).
-function servedTextFiles(dir = "") {
-  const out = [];
-  for (const name of readdirSync(join(root, dir))) {
+// Every file under a folder, as paths relative to it.
+function filesIn(base, dir = "") {
+  return readdirSync(join(base, dir)).flatMap((name) => {
     const rel = dir ? `${dir}/${name}` : name;
-    if ([".git", "tests", "README.md", "node_modules"].includes(rel)) continue;
-    if (statSync(join(root, rel)).isDirectory()) out.push(...servedTextFiles(rel));
-    else if (/\.(html|css|js|svg|txt|webmanifest|toml)$/.test(name)) out.push(rel);
-  }
-  return out;
+    if ([".git", "node_modules", ".netlify"].includes(rel)) return [];
+    return statSync(join(base, rel)).isDirectory() ? filesIn(base, rel) : [rel];
+  });
 }
+const isText = (file) => /\.(html|css|m?js|svg|txt|webmanifest|toml|md|ya?ml)$/.test(file);
+const servedFiles = filesIn(root);
 
 const html = Object.fromEntries(pages.map((p) => [p, read(p)]));
 const index = html["index.html"];
@@ -65,19 +65,29 @@ const forbidden = [
   [/\b(street|avenue|suite|p\.?\s?o\.? box)\b/i, "street address word"],
   [/\b(allerg\w*|food(?:\s|&nbsp;|-)*safety|tax(es|ed|ation|able|ing)?)\b/i, "food-safety, allergy or tax wording"],
 ];
-for (const term of privateTerms) {
+const privatePhrases = privateTerms.map((term) => {
   const words = term.split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   // Whole words only; the words of a phrase may be joined by spaces or nothing.
-  forbidden.push([new RegExp(`(?<![\\w])${words.join("\\s*")}(?![\\w])`, "i"), "phrase from the private list", true]);
+  return new RegExp(`(?<![\\w])${words.join("\\s*")}(?![\\w])`, "i");
+});
+// The repository is public, so private phrases are banned from every text file in
+// it, served or not. A phrase is never printed, so a public log can't leak the list.
+for (const file of filesIn(repo).filter(isText)) {
+  if (file === "site/fonts/OFL.txt") continue; // the font licence, kept verbatim
+  const text = readFileSync(join(repo, file), "utf8");
+  for (const re of privatePhrases) check(`${file} has no phrase from the private list`, !re.test(text), "matched a private phrase");
 }
-for (const file of servedTextFiles()) {
+for (const file of servedFiles.filter(isText)) {
   if (file === "fonts/OFL.txt") continue; // the font licence, kept verbatim
   const text = read(file);
-  for (const [re, what, secret] of forbidden) {
-    // A private phrase is never printed, so a public log can't leak the list.
-    check(`${file} has no ${what}`, !re.test(text), secret ? "matched a private phrase" : (text.match(re) || [])[0]);
-  }
+  for (const [re, what] of forbidden) check(`${file} has no ${what}`, !re.test(text), (text.match(re) || [])[0]);
 }
+// Only site/ is published, and only visitor files are in it. Blocking the other
+// files by address is not enough: Netlify also serves them under other
+// capitals (/readme.md), which a redirect for /README.md doesn't match.
+check("Netlify publishes only the site folder", /^\s*publish = "site"\s*$/m.test(readFileSync(join(repo, "netlify.toml"), "utf8")));
+const notForVisitors = servedFiles.filter((f) => !/\.(html|css|js|svg|ico|png|jpg|woff2|webmanifest)$/.test(f) && !["robots.txt", "fonts/OFL.txt"].includes(f));
+check("the site folder holds only files for visitors", notForVisitors.length === 0, notForVisitors.join(", "));
 
 // 2. One form, with its two choices, handled by Netlify Forms.
 const forms = index.match(/<form\b[^>]*>/g) || [];
@@ -134,7 +144,7 @@ check("the price check says it is free, and that the other tool is not",
 check("the price check says it is arithmetic, not financial advice", /arithmetic on the numbers you typed, not financial advice/.test(price));
 check("the price check says the fixed fee assumes one item per order", /This assumes one item per order\./.test(price));
 
-const { parse, work, money, fine, CENT } = createRequire(import.meta.url)("../price-check/calc.js");
+const { parse, work, money, fine, CENT } = createRequire(import.meta.url)(join(root, "price-check/calc.js"));
 const sums = (materials, packaging, minutes, hourly, percentFee, fixedFee, now) => {
   const r = work(Object.fromEntries(Object.entries({ materials, packaging, minutes, hourly, percentFee, fixedFee, price: now }).map(([k, v]) => [k, parse(v)])));
   return [r.cost, r.keep, r.lowest].map((c) => (c === null ? "none" : c < 0n ? `-${money(-c)}` : money(c))).join(" ");
